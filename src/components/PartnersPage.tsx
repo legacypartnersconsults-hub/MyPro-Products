@@ -67,7 +67,7 @@ export default function PartnersPage() {
             <div className="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
               <a
                 href={PARTNER_MAILTO}
-                className="w-full sm:w-auto px-7 py-3.5 bg-[#468CDC] hover:bg-[#3b7cbd] text-white font-bold rounded-xl transition-all shadow-lg shadow-slate-200 flex items-center justify-center space-x-2"
+                className="w-full sm:w-auto px-7 py-3.5 bg-[#2F6DB5] hover:bg-[#245A96] text-white font-bold rounded-xl transition-all shadow-lg shadow-slate-200 flex items-center justify-center space-x-2"
               >
                 <span>Become a Partner</span>
                 <ArrowRight className="h-4 w-4" />
@@ -166,7 +166,7 @@ export default function PartnersPage() {
               </p>
               <a
                 href={PARTNER_MAILTO}
-                className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto px-7 py-3.5 bg-[#468CDC] hover:bg-[#3b7cbd] text-white font-bold rounded-xl transition-colors"
+                className="inline-flex items-center justify-center space-x-2 w-full sm:w-auto px-7 py-3.5 bg-[#2F6DB5] hover:bg-[#245A96] text-white font-bold rounded-xl transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 <span>Contact Partnerships</span>

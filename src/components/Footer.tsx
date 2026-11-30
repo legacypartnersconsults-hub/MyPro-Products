@@ -118,7 +118,7 @@ export default function Footer({
                 </div>
                 <button
                   type="submit"
-                  className="bg-[#468CDC] hover:bg-[#3b7cbd] text-white font-bold px-4 py-2 rounded-lg text-xs transition-colors cursor-pointer"
+                  className="bg-[#2F6DB5] hover:bg-[#245A96] text-white font-bold px-4 py-2 rounded-lg text-xs transition-colors cursor-pointer"
                 >
                   Join
                 </button>

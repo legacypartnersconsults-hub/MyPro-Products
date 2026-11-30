@@ -92,7 +92,7 @@ export default function ResourcesPage({ onLaunchPortal, onLaunchReadyHub, onLaun
               <span>Resource Center</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
-              Guides to help you <span className="text-[#468CDC]">prepare</span> and <span className="text-[#BCB6A5]">recover</span>
+              Guides to help you <span className="text-[#468CDC]">prepare</span> and <span className="text-[#7A7464]">recover</span>
             </h1>
             <p className="text-lg text-slate-600 leading-relaxed">
               Practical guides for disaster preparedness and insurance claims, plus quick links to every MyPro product.
@@ -183,7 +183,7 @@ export default function ResourcesPage({ onLaunchPortal, onLaunchReadyHub, onLaun
             <h3 className="mt-3 text-lg font-bold">Need help?</h3>
             <p className="mt-2 text-sm text-slate-300 leading-relaxed">Our support desk can answer questions about any MyPro product.</p>
             <p className="mt-4 text-sm font-semibold">(833) 369-7762 <span className="font-normal text-slate-400">toll-free</span></p>
-            <a href="mailto:jruland@myproproducts.com" className="mt-4 inline-flex items-center space-x-2 px-5 py-2.5 bg-[#468CDC] hover:bg-[#3b7cbd] rounded-xl text-sm font-bold transition-colors">
+            <a href="mailto:jruland@myproproducts.com" className="mt-4 inline-flex items-center space-x-2 px-5 py-2.5 bg-[#2F6DB5] hover:bg-[#245A96] rounded-xl text-sm font-bold transition-colors">
               <Mail className="h-4 w-4" />
               <span>Email Support</span>
             </a>

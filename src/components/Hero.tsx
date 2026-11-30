@@ -38,7 +38,7 @@ export default function Hero({ onRequestDemo, onExploreSuite, onLaunchPortal }: 
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]"
           >
-            The Unified Suite for <span className="text-[#468CDC]">Property Repair</span>, <span className="text-[#BCB6A5]">Disaster Prep</span>, and <span className="text-[#468CDC]">Claim Management</span>
+            The Unified Suite for <span className="text-[#468CDC]">Property Repair</span>, <span className="text-[#7A7464]">Disaster Prep</span>, and <span className="text-[#468CDC]">Claim Management</span>
           </motion.h1>
 
           {/* Description */}
@@ -82,7 +82,7 @@ export default function Hero({ onRequestDemo, onExploreSuite, onLaunchPortal }: 
           >
             <button
               onClick={onExploreSuite}
-              className="w-full sm:w-auto px-8 py-4 bg-[#468CDC] hover:bg-[#3b7cbd] text-white font-bold rounded-xl transition-all shadow-lg shadow-slate-200 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 bg-[#2F6DB5] hover:bg-[#245A96] text-white font-bold rounded-xl transition-all shadow-lg shadow-slate-200 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center space-x-2 cursor-pointer"
             >
               <span>Explore Suite</span>
               <Layers className="h-5 w-5" />

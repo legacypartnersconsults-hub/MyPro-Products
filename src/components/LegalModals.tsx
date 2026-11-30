@@ -132,7 +132,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: LegalModalProps) {
           <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
             <button
               onClick={onClose}
-              className="px-5 py-2 bg-[#468CDC] hover:bg-[#3b7cbd] text-white !text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
+              className="px-5 py-2 bg-[#2F6DB5] hover:bg-[#245A96] text-white !text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
             >
               Close
             </button>
@@ -271,7 +271,7 @@ export function TermsOfServiceModal({ isOpen, onClose }: LegalModalProps) {
           <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
             <button
               onClick={onClose}
-              className="px-5 py-2 bg-[#468CDC] hover:bg-[#3b7cbd] text-white !text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
+              className="px-5 py-2 bg-[#2F6DB5] hover:bg-[#245A96] text-white !text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
             >
               Close
             </button>
