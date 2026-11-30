@@ -8,6 +8,8 @@ interface FooterProps {
   onLaunchPortal: () => void;
   onOpenPrivacy?: () => void;
   onOpenTerms?: () => void;
+  onOpenPartners: () => void;
+  onOpenResources: () => void;
 }
 
 export default function Footer({
@@ -15,7 +17,9 @@ export default function Footer({
   onRequestDemo,
   onLaunchPortal,
   onOpenPrivacy,
-  onOpenTerms
+  onOpenTerms,
+  onOpenPartners,
+  onOpenResources
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const [subscribed, setSubscribed] = useState(false);
@@ -63,40 +67,25 @@ export default function Footer({
                   Interactive Suite Grid
                 </button>
               </li>
-              <li>
-                <button
-                  onClick={() => onNavigateToSection('roi-calculator')}
-                  className="hover:text-white text-left focus:outline-none"
-                >
-                  ROI Impact Calculator
-                </button>
-              </li>
             </ul>
           </div>
 
-          {/* Column 3: Audiences */}
+          {/* Column 3: Company */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Who We Serve</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Company</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => onNavigateToSection('audience-segments')} className="hover:text-white text-left focus:outline-none">
-                  Insurance Carriers
-                </button>
+                <a href="/partners" onClick={(e) => { e.preventDefault(); onOpenPartners(); }} className="hover:text-white">
+                  Partners
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigateToSection('audience-segments')} className="hover:text-white text-left focus:outline-none">
-                  Property Managers
-                </button>
+                <a href="/resources" onClick={(e) => { e.preventDefault(); onOpenResources(); }} className="hover:text-white">
+                  Resources
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigateToSection('audience-segments')} className="hover:text-white text-left focus:outline-none">
-                  Property Owners
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigateToSection('audience-segments')} className="hover:text-white text-left focus:outline-none">
-                  Vetted Contractors
-                </button>
+                <a href="/brand" className="hover:text-white">Brand Assets</a>
               </li>
             </ul>
           </div>
@@ -129,7 +118,7 @@ export default function Footer({
                 </div>
                 <button
                   type="submit"
-                  className="bg-[#468CDC] hover:bg-[#3b7cbd] text-white font-bold px-4 py-2 rounded-lg text-xs transition-colors cursor-pointer"
+                  className="bg-[#2F6DB5] hover:bg-[#245A96] text-white font-bold px-4 py-2 rounded-lg text-xs transition-colors cursor-pointer"
                 >
                   Join
                 </button>

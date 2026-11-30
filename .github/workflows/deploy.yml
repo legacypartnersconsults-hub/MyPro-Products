@@ -56,6 +56,10 @@ jobs:
           cp dist/index.html dist/claimassist/index.html
           # MyPro Claim Assist brand assets page, linked from its footer.
           cp dist/index.html dist/claimassist/brand/index.html
+          # Partners and Resources pages, linked from the main navigation.
+          mkdir -p dist/partners dist/resources
+          cp dist/index.html dist/partners/index.html
+          cp dist/index.html dist/resources/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

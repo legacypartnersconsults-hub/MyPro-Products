@@ -118,7 +118,7 @@ export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchRe
                     {isActive && product.id !== 'readyhub' ? (
                       <button
                         onClick={(e) => { e.stopPropagation(); onLaunchPortal(); }}
-                        className="w-full text-center py-3 text-white font-bold rounded-xl transition-all flex items-center justify-center space-x-2 shadow-md cursor-pointer bg-[#468CDC] hover:bg-[#3b7cbd] shadow-[#468CDC]/10"
+                        className="w-full text-center py-3 text-white font-bold rounded-xl transition-all flex items-center justify-center space-x-2 shadow-md cursor-pointer bg-[#2F6DB5] hover:bg-[#245A96] shadow-[#2F6DB5]/10"
                       >
                         <span>Launch App</span>
                         <ArrowUpRight className="h-4.5 w-4.5" />

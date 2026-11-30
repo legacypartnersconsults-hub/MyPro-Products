@@ -12,9 +12,12 @@ interface NavbarProps {
   onLaunchPortal: () => void;
   onLaunchReadyHub: () => void;
   onLaunchClaimAssist: () => void;
+  onOpenPartners: () => void;
+  onOpenResources: () => void;
+  activePage?: 'partners' | 'resources';
 }
 
-export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist }: NavbarProps) {
+export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist, onOpenPartners, onOpenResources, activePage }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -48,6 +51,17 @@ export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPor
     setIsOpen(false);
     setProductsDropdownOpen(false);
   };
+
+  const handlePageClick = (open: () => void) => {
+    open();
+    setIsOpen(false);
+    setProductsDropdownOpen(false);
+  };
+
+  const desktopLinkClass = (page: 'partners' | 'resources') =>
+    `text-sm font-medium transition-colors ${
+      activePage === page ? 'text-[#2F6DB5]' : 'text-slate-600 hover:text-slate-900'
+    }`;
 
   return (
     <nav
@@ -169,21 +183,22 @@ export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPor
             <button onClick={() => handleNavClick('product-suite')} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
               Product Suite
             </button>
-            <button onClick={() => handleNavClick('audience-segments')} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-              Who We Serve
-            </button>
-            <button onClick={() => handleNavClick('roi-calculator')} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-              ROI Savings
-            </button>
-          </div>
-
-          <div className="hidden md:flex items-center space-x-4">
-            <button
-              onClick={onLaunchPortal}
-              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors px-3 py-2 rounded-lg hover:bg-slate-50 focus:outline-none"
+            <a
+              href="/partners"
+              onClick={(e) => { e.preventDefault(); handlePageClick(onOpenPartners); }}
+              className={desktopLinkClass('partners')}
+              aria-current={activePage === 'partners' ? 'page' : undefined}
             >
-              Sign In
-            </button>
+              Partners
+            </a>
+            <a
+              href="/resources"
+              onClick={(e) => { e.preventDefault(); handlePageClick(onOpenResources); }}
+              className={desktopLinkClass('resources')}
+              aria-current={activePage === 'resources' ? 'page' : undefined}
+            >
+              Resources
+            </a>
           </div>
 
           {/* Mobile hamburger button */}
@@ -259,27 +274,20 @@ export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPor
             >
               Interactive Product Suite
             </button>
-            <button
-              onClick={() => handleNavClick('audience-segments')}
-              className="w-full text-left p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg"
+            <a
+              href="/partners"
+              onClick={(e) => { e.preventDefault(); handlePageClick(onOpenPartners); }}
+              className="block w-full text-left p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg"
             >
-              Audience Deep-Dive
-            </button>
-            <button
-              onClick={() => handleNavClick('roi-calculator')}
-              className="w-full text-left p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg"
+              Partners
+            </a>
+            <a
+              href="/resources"
+              onClick={(e) => { e.preventDefault(); handlePageClick(onOpenResources); }}
+              className="block w-full text-left p-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg"
             >
-              ROI Savings Calculator
-            </button>
-          </div>
-
-          <div className="pt-4 border-t border-slate-100">
-            <button
-              onClick={() => { onLaunchPortal(); setIsOpen(false); }}
-              className="w-full flex items-center justify-center p-3 text-sm font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200"
-            >
-              Sign In
-            </button>
+              Resources
+            </a>
           </div>
         </div>
       )}
