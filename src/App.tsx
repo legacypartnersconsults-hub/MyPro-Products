@@ -18,6 +18,8 @@ import MyProProductsBrandPage from './components/MyProProductsBrandPage';
 import MyProMarketBrandPage from './components/MyProMarketBrandPage';
 import MyProClaimAssistBrandPage from './components/MyProClaimAssistBrandPage';
 import MyProClaimAssistWebsite from './components/MyProClaimAssistWebsite';
+import PartnersPage from './components/PartnersPage';
+import ResourcesPage from './components/ResourcesPage';
 import { PrivacyPolicyModal, TermsOfServiceModal } from './components/LegalModals';
 
 export default function App() {
@@ -26,7 +28,7 @@ export default function App() {
   const [preselectedAudience, setPreselectedAudience] = useState<string>('');
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
-  const [activeView, setActiveView] = useState<'corporate' | 'market' | 'readyhub' | 'readyhub-brand' | 'brand' | 'market-brand' | 'claimassist' | 'claimassist-brand' | 'signin' | 'portal'>(() => {
+  const [activeView, setActiveView] = useState<'corporate' | 'market' | 'readyhub' | 'readyhub-brand' | 'brand' | 'market-brand' | 'claimassist' | 'claimassist-brand' | 'partners' | 'resources' | 'signin' | 'portal'>(() => {
     // Basic path-based detection on load
     if (typeof window !== 'undefined') {
       const path = window.location.pathname;
@@ -35,6 +37,8 @@ export default function App() {
       if (path === '/market/brand' || path === '/market/brand/') return 'market-brand';
       if (path === '/claimassist/brand' || path === '/claimassist/brand/') return 'claimassist-brand';
       if (path === '/brand' || path === '/brand/') return 'brand';
+      if (path === '/partners' || path === '/partners/') return 'partners';
+      if (path === '/resources' || path === '/resources/') return 'resources';
       if (path.startsWith('/readyhub/brand-assets')) return 'readyhub-brand';
       if (path === '/readyhub' || path.startsWith('/readyhub')) return 'readyhub';
     }
@@ -54,6 +58,10 @@ export default function App() {
         setActiveView('market-brand');
       } else if (path === '/brand' || path === '/brand/') {
         setActiveView('brand');
+      } else if (path === '/partners' || path === '/partners/') {
+        setActiveView('partners');
+      } else if (path === '/resources' || path === '/resources/') {
+        setActiveView('resources');
       } else if (path.startsWith('/readyhub/brand-assets')) {
         setActiveView('readyhub-brand');
       } else if (path === '/readyhub' || path.startsWith('/readyhub')) {
@@ -73,10 +81,30 @@ export default function App() {
   };
 
   const handleNavigateToSection = (sectionId: string) => {
+    // From the Partners or Resources page, go back to the home page first,
+    // then scroll once its sections have rendered.
+    if (activeView !== 'corporate') {
+      window.history.pushState({}, '', '/');
+      setActiveView('corporate');
+      if (sectionId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+      return;
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const handleOpenPage = (page: 'partners' | 'resources') => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.history.pushState({}, '', `/${page}`);
+    setActiveView(page);
   };
 
   const handleLaunchPortal = () => {
@@ -198,28 +226,45 @@ export default function App() {
         onLaunchPortal={handleLaunchPortal}
         onLaunchReadyHub={handleLaunchReadyHub}
         onLaunchClaimAssist={handleLaunchClaimAssist}
+        onOpenPartners={() => handleOpenPage('partners')}
+        onOpenResources={() => handleOpenPage('resources')}
+        activePage={activeView === 'partners' || activeView === 'resources' ? activeView : undefined}
       />
 
-      {/* 2. Main Hero Presentation Section */}
-      <Hero
-        onRequestDemo={(p) => handleOpenDemoForm(p)}
-        onExploreSuite={() => handleNavigateToSection('product-suite')}
-        onLaunchPortal={handleLaunchPortal}
-      />
+      {activeView === 'partners' ? (
+        <PartnersPage />
+      ) : activeView === 'resources' ? (
+        <ResourcesPage
+          onLaunchPortal={handleLaunchPortal}
+          onLaunchReadyHub={handleLaunchReadyHub}
+          onLaunchClaimAssist={handleLaunchClaimAssist}
+        />
+      ) : (
+        <>
+          {/* 2. Main Hero Presentation Section */}
+          <Hero
+            onRequestDemo={(p) => handleOpenDemoForm(p)}
+            onExploreSuite={() => handleNavigateToSection('product-suite')}
+            onLaunchPortal={handleLaunchPortal}
+          />
 
-      {/* 3. The Interactive Product Suite */}
-      <ProductSuite
-        onRequestDemo={(p) => handleOpenDemoForm(p)}
-        onLaunchPortal={handleLaunchPortal}
-        onLaunchReadyHub={handleLaunchReadyHub}
-        onLaunchClaimAssist={handleLaunchClaimAssist}
-      />
+          {/* 3. The Interactive Product Suite */}
+          <ProductSuite
+            onRequestDemo={(p) => handleOpenDemoForm(p)}
+            onLaunchPortal={handleLaunchPortal}
+            onLaunchReadyHub={handleLaunchReadyHub}
+            onLaunchClaimAssist={handleLaunchClaimAssist}
+          />
+        </>
+      )}
 
       {/* 5. Footer and Certifications */}
       <Footer
         onNavigateToSection={handleNavigateToSection}
         onRequestDemo={() => handleOpenDemoForm()}
         onLaunchPortal={handleLaunchPortal}
+        onOpenPartners={() => handleOpenPage('partners')}
+        onOpenResources={() => handleOpenPage('resources')}
         onOpenPrivacy={() => setPrivacyOpen(true)}
         onOpenTerms={() => setTermsOpen(true)}
       />
