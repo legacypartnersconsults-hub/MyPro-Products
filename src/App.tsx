@@ -20,14 +20,11 @@ import MyProClaimAssistBrandPage from './components/MyProClaimAssistBrandPage';
 import MyProClaimAssistWebsite from './components/MyProClaimAssistWebsite';
 import PartnersPage from './components/PartnersPage';
 import ResourcesPage from './components/ResourcesPage';
-import { PrivacyPolicyModal, TermsOfServiceModal } from './components/LegalModals';
 
 export default function App() {
   const [demoFormOpen, setDemoFormOpen] = useState(false);
   const [preselectedProduct, setPreselectedProduct] = useState<string>('');
   const [preselectedAudience, setPreselectedAudience] = useState<string>('');
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [termsOpen, setTermsOpen] = useState(false);
   const [activeView, setActiveView] = useState<'corporate' | 'market' | 'readyhub' | 'readyhub-brand' | 'brand' | 'market-brand' | 'claimassist' | 'claimassist-brand' | 'partners' | 'resources' | 'signin' | 'portal'>(() => {
     // Basic path-based detection on load
     if (typeof window !== 'undefined') {
@@ -265,8 +262,6 @@ export default function App() {
         onLaunchPortal={handleLaunchPortal}
         onOpenPartners={() => handleOpenPage('partners')}
         onOpenResources={() => handleOpenPage('resources')}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenTerms={() => setTermsOpen(true)}
       />
 
       {/* 6. Multi-step Demo Inquiry Modal Wizard */}
@@ -276,10 +271,6 @@ export default function App() {
         preselectedProductId={preselectedProduct}
         preselectedAudienceId={preselectedAudience}
       />
-
-      {/* Legal Modals for Carrier and User Compliance */}
-      <PrivacyPolicyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
-      <TermsOfServiceModal isOpen={termsOpen} onClose={() => setTermsOpen(false)} />
 
     </div>
   );
