@@ -6,8 +6,6 @@ interface FooterProps {
   onNavigateToSection: (sectionId: string) => void;
   onRequestDemo: () => void;
   onLaunchPortal: () => void;
-  onOpenPrivacy?: () => void;
-  onOpenTerms?: () => void;
   onOpenPartners: () => void;
   onOpenResources: () => void;
 }
@@ -16,8 +14,6 @@ export default function Footer({
   onNavigateToSection,
   onRequestDemo,
   onLaunchPortal,
-  onOpenPrivacy,
-  onOpenTerms,
   onOpenPartners,
   onOpenResources
 }: FooterProps) {
@@ -140,8 +136,8 @@ export default function Footer({
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <span className="hover:text-white cursor-pointer" onClick={onOpenPrivacy}>Privacy Policy</span>
-            <span className="hover:text-white cursor-pointer" onClick={onOpenTerms}>Terms of Service</span>
+            <a href="/privacy/" className="hover:text-white">Privacy Policy</a>
+            <a href="/terms/" className="hover:text-white">Terms of Service</a>
             <span className="hover:text-white cursor-pointer">API Reference</span>
             <a href="/brand" className="hover:text-white">Brand Assets</a>
             <span className="flex items-center space-x-1 text-green-400">
