@@ -173,7 +173,7 @@ export function TermsOfServiceModal({ isOpen, onClose }: LegalModalProps) {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">Terms of Service</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Last updated: July 2026</p>
+                <p className="text-xs text-slate-500 mt-0.5">Last updated: December 2026</p>
               </div>
             </div>
             <button
@@ -248,7 +248,7 @@ export function TermsOfServiceModal({ isOpen, onClose }: LegalModalProps) {
             <div>
               <h4 className="text-sm font-bold text-slate-900 mb-2">5. Governing Law</h4>
               <p>
-                These Terms of Service and any dispute arising in connection with our services will be governed by and construed in accordance with the laws of the State of Texas, without regard to its conflict of law principles.
+                These Terms of Service and any dispute arising in connection with our services will be governed by and construed in accordance with the laws of the State of Florida, without regard to its conflict of law principles.
               </p>
             </div>
 
