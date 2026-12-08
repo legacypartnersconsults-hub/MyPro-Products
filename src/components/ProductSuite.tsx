@@ -6,15 +6,17 @@ import { Product } from '../types';
 import MyProMarketLogo from './MyProMarketLogo';
 import MyProReadyHubLogo from './MyProReadyHubLogo';
 import MyProClaimsAssistLogo from './MyProClaimsAssistLogo';
+import MyProCRMLogo from './MyProCRMLogo';
 
 interface ProductSuiteProps {
   onRequestDemo: (productId: string) => void;
   onLaunchPortal: () => void;
   onLaunchReadyHub: () => void;
   onLaunchClaimAssist: () => void;
+  onLaunchCRM: () => void;
 }
 
-export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist }: ProductSuiteProps) {
+export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist, onLaunchCRM }: ProductSuiteProps) {
   const [selectedProduct, setSelectedProduct] = useState<string>('market');
 
   return (
@@ -35,7 +37,8 @@ export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchRe
         </div>
 
         {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
+        {/* Two columns, MyPro CRM first so it sits left of MyPro Market (Jeff, 2026-12-08) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mb-16">
           {products.map((product) => {
             const isActive = product.status === 'active' || product.status === 'testing';
             const isBeta = product.status === 'beta';
@@ -79,14 +82,10 @@ export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchRe
 
                 {/* Product logo */}
                 <div className="px-6 pt-3 h-24 flex items-center">
-                  {/* Large logo, except in the narrow three-column cards between lg and xl */}
-                  {(['lg', 'md'] as const).map((sz) => (
-                    <div key={sz} className={sz === 'lg' ? 'lg:hidden xl:block' : 'hidden lg:block xl:hidden'}>
-                      {product.id === 'market' && <MyProMarketLogo size={sz} />}
-                      {product.id === 'readyhub' && <MyProReadyHubLogo size={sz} />}
-                      {product.id === 'claimassist' && <MyProClaimsAssistLogo size={sz} />}
-                    </div>
-                  ))}
+                  {product.id === 'crm' && <MyProCRMLogo size="lg" />}
+                  {product.id === 'market' && <MyProMarketLogo size="lg" />}
+                  {product.id === 'readyhub' && <MyProReadyHubLogo size="lg" />}
+                  {product.id === 'claimassist' && <MyProClaimsAssistLogo size="lg" />}
                 </div>
 
                 {/* Content */}
@@ -94,7 +93,7 @@ export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchRe
                   <div>
                     {/* The product's logo above already shows its name */}
                     <h3 className="sr-only">{product.name}</h3>
-                    <p className={`text-sm font-semibold mt-2 ${product.id === 'readyhub' ? 'text-cyan-600' : product.id === 'claimassist' ? 'text-[#5B2BD9]' : 'text-[#468CDC]'}`}>
+                    <p className={`text-sm font-semibold mt-2 ${product.id === 'readyhub' ? 'text-cyan-600' : product.id === 'claimassist' ? 'text-[#5B2BD9]' : product.id === 'crm' ? 'text-[#2F73C2]' : 'text-[#468CDC]'}`}>
                       {product.tagline}
                     </p>
                     <p className="text-sm text-slate-600 mt-4 leading-relaxed">
@@ -129,6 +128,14 @@ export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchRe
                         className="w-full text-center py-3 bg-cyan-50 text-cyan-600/80 border border-cyan-100 font-bold rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed"
                       >
                         <span>In Testing</span>
+                      </button>
+                    ) : product.id === 'crm' ? (
+                      <button
+                        onClick={(e) => { e.stopPropagation(); onLaunchCRM(); }}
+                        className="w-full text-center py-3 text-white font-bold rounded-xl transition-all flex items-center justify-center space-x-2 shadow-md cursor-pointer bg-[#2F73C2] hover:bg-[#265C9B] shadow-[#2F73C2]/10"
+                      >
+                        <span>Get Early Access</span>
+                        <ArrowRight className="h-4.5 w-4.5" />
                       </button>
                     ) : product.id === 'claimassist' ? (
                       <button

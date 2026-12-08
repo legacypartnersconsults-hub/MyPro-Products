@@ -3,6 +3,7 @@ import { BookOpen, CloudLightning, FileText, LifeBuoy, ArrowUpRight, ChevronDown
 import MyProMarketLogo from './MyProMarketLogo';
 import MyProReadyHubLogo from './MyProReadyHubLogo';
 import MyProClaimsAssistLogo from './MyProClaimsAssistLogo';
+import MyProCRMLogo from './MyProCRMLogo';
 
 // Resources page (/resources), linked from the main navigation.
 // Starter content: the guides are listed as "Coming soon" until each one has
@@ -34,11 +35,11 @@ const GUIDE_GROUPS: { icon: typeof BookOpen; title: string; guides: Guide[] }[] 
 const FAQS = [
   {
     q: 'What is MyPro Products?',
-    a: 'MyPro Products is a family of apps for property repair, disaster preparedness and claim management: MyPro Market, MyPro Ready Hub and MyPro Claim Assist.',
+    a: 'MyPro Products is a family of apps for property repair, contractor business management, disaster preparedness and claim management: MyPro Market, MyPro CRM, MyPro Ready Hub and MyPro Claim Assist.',
   },
   {
     q: 'Which product is right for me?',
-    a: 'Homeowners and renters preparing for a disaster should start with MyPro Ready Hub. If you are working through a home or auto insurance claim, MyPro Claim Assist is built for you. Carriers, property managers and contractors coordinating repairs use MyPro Market.',
+    a: 'Homeowners and renters preparing for a disaster should start with MyPro Ready Hub. If you are working through a home or auto insurance claim, MyPro Claim Assist is built for you. Carriers, property managers and contractors coordinating repairs use MyPro Market, and restoration, roofing and property service contractors can run their whole business on MyPro CRM.',
   },
   {
     q: 'How do I get early access to an upcoming product?',
@@ -71,10 +72,12 @@ interface ResourcesPageProps {
   onLaunchPortal: () => void;
   onLaunchReadyHub: () => void;
   onLaunchClaimAssist: () => void;
+  onLaunchCRM: () => void;
 }
 
-export default function ResourcesPage({ onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist }: ResourcesPageProps) {
+export default function ResourcesPage({ onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist, onLaunchCRM }: ResourcesPageProps) {
   const productLinks = [
+    { name: 'MyPro CRM', desc: 'CRM for restoration & roofing pros', logo: <MyProCRMLogo showText={false} size="sm" />, onClick: onLaunchCRM, href: '/crm' },
     { name: 'MyPro Market', desc: 'Dispatch & vetting network', logo: <MyProMarketLogo showText={false} size="sm" />, onClick: onLaunchPortal, href: '/market' },
     { name: 'MyPro Ready Hub', desc: 'Disaster prep & AI scanner', logo: <MyProReadyHubLogo showText={false} size="sm" />, onClick: onLaunchReadyHub, href: '/readyhub' },
     { name: 'MyPro Claim Assist', desc: 'Home & auto claim helper', logo: <MyProClaimsAssistLogo showText={false} size="sm" theme="tile" />, onClick: onLaunchClaimAssist, href: '/claimassist' },
@@ -143,7 +146,7 @@ export default function ResourcesPage({ onLaunchPortal, onLaunchReadyHub, onLaun
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight mb-6">Explore our products</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {productLinks.map((p) => (
               <a
                 key={p.name}

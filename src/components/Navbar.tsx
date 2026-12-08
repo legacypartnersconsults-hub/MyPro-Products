@@ -4,6 +4,7 @@ import { products } from '../data';
 import MyProMarketLogo from './MyProMarketLogo';
 import MyProReadyHubLogo from './MyProReadyHubLogo';
 import MyProClaimsAssistLogo from './MyProClaimsAssistLogo';
+import MyProCRMLogo from './MyProCRMLogo';
 import MyProProductsLogo from './MyProProductsLogo';
 
 interface NavbarProps {
@@ -12,12 +13,13 @@ interface NavbarProps {
   onLaunchPortal: () => void;
   onLaunchReadyHub: () => void;
   onLaunchClaimAssist: () => void;
+  onLaunchCRM: () => void;
   onOpenPartners: () => void;
   onOpenResources: () => void;
   activePage?: 'partners' | 'resources';
 }
 
-export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist, onOpenPartners, onOpenResources, activePage }: NavbarProps) {
+export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPortal, onLaunchReadyHub, onLaunchClaimAssist, onLaunchCRM, onOpenPartners, onOpenResources, activePage }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -114,7 +116,9 @@ export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPor
                             : 'opacity-75 hover:bg-slate-50/50'
                         }`}
                         onClick={() => {
-                          if (product.id === 'claimassist') {
+                          if (product.id === 'crm') {
+                            onLaunchCRM();
+                          } else if (product.id === 'claimassist') {
                             onLaunchClaimAssist();
                           } else if (isActive) {
                             if (product.id === 'market') {
@@ -143,6 +147,7 @@ export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPor
                           {product.id === 'market' && <MyProMarketLogo showText={false} size="sm" />}
                           {product.id === 'readyhub' && <MyProReadyHubLogo showText={false} size="sm" />}
                           {product.id === 'claimassist' && <MyProClaimsAssistLogo showText={false} size="sm" theme="tile" />}
+                          {product.id === 'crm' && <MyProCRMLogo showText={false} size="sm" />}
                         </div>
                         <div className="flex-grow">
                           <div className="flex items-center space-x-2">
@@ -252,6 +257,19 @@ export default function Navbar({ onRequestDemo, onNavigateToSection, onLaunchPor
             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider pb-1">
               Upcoming Solutions
             </div>
+            <button
+              onClick={() => { onLaunchCRM(); setIsOpen(false); }}
+              className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-50/80 hover:bg-slate-50 text-left"
+            >
+              <div className="flex items-center space-x-3">
+                <MyProCRMLogo showText={false} size="sm" />
+                <div>
+                  <div className="text-sm font-bold">MyPro CRM</div>
+                  <div className="text-xs text-slate-500">CRM for Restoration & Roofing Pros</div>
+                </div>
+              </div>
+              <span className="text-[10px] font-semibold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded border border-purple-100">Coming Soon</span>
+            </button>
             <button
               onClick={() => { onLaunchClaimAssist(); setIsOpen(false); }}
               className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-50/80 hover:bg-slate-50 text-left"

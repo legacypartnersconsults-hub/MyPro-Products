@@ -49,7 +49,7 @@ export default function Hero({ onRequestDemo, onExploreSuite, onLaunchPortal }: 
             className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal"
           >
             Connect insurance carriers, background-vetted contractors, consumers, and homeowners in one smart environment. 
-            From dispatch through <span className="font-semibold text-slate-900">MyPro Market</span>, interactive prep through <span className="font-semibold text-slate-900">MyPro Ready Hub</span>, and complete guidance with <span className="font-semibold text-slate-900">MyPro Claim Assist</span>.
+            From dispatch through <span className="font-semibold text-slate-900">MyPro Market</span>, running every job in <span className="font-semibold text-slate-900">MyPro CRM</span>, interactive prep through <span className="font-semibold text-slate-900">MyPro Ready Hub</span>, and complete guidance with <span className="font-semibold text-slate-900">MyPro Claim Assist</span>.
           </motion.p>
 
           {/* Trust Badges */}
