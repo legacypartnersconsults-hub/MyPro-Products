@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Shield, FileText, Lock, CheckCircle2 } from 'lucide-react';
+import { X, Shield, FileText, Lock, CheckCircle2, CalendarCheck } from 'lucide-react';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -37,7 +37,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: LegalModalProps) {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">Privacy Policy</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Last updated: July 2026</p>
+                <p className="text-xs text-slate-500 mt-0.5">Last updated: December 2026</p>
               </div>
             </div>
             <button
@@ -96,6 +96,22 @@ export function PrivacyPolicyModal({ isOpen, onClose }: LegalModalProps) {
                 <li>To send transactional and informational notifications (including SMS) to homeowners and property managers regarding contractor assignment and claim status updates.</li>
                 <li>To verify state trade licenses, general liability coverage, and background checks.</li>
                 <li>To deliver custom platform demonstrations and project cost analysis.</li>
+              </ul>
+            </div>
+
+            <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 space-y-2.5">
+              <div className="flex items-center space-x-2 text-[#468CDC] font-bold">
+                <CalendarCheck className="h-4.5 w-4.5" />
+                <h4 className="text-xs uppercase tracking-wider">MyPro CRM Calendar Access (Google and Microsoft)</h4>
+              </div>
+              <p className="text-slate-700">
+                MyPro CRM can connect to your Google Calendar or Microsoft Outlook calendar, but only if you choose to connect it.
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+                <li><strong>What we access:</strong> MyPro CRM only reads and writes calendar events, and only to sync your appointments between MyPro CRM and your calendar.</li>
+                <li><strong>What we never do:</strong> We never sell your calendar events or share them with third parties. We do not use them for advertising or for any purpose other than syncing your appointments.</li>
+                <li><strong>Google user data:</strong> MyPro CRM's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="text-[#468CDC] hover:underline font-semibold">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+                <li><strong>Disconnecting:</strong> You can disconnect your calendar at any time in your Google Account (Security, Third-party connections) or your Microsoft account (Privacy, Apps and services). After you disconnect, MyPro CRM can no longer read or write your calendar events.</li>
               </ul>
             </div>
 
