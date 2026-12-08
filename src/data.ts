@@ -2,6 +2,26 @@ import { Product, Audience } from './types';
 
 export const products: Product[] = [
   {
+    id: 'crm',
+    name: 'MyPro CRM',
+    tagline: 'The CRM for Restoration, Roofing & Property Service Contractors',
+    description: 'Run every project from the first call to the final invoice. MyPro CRM gives mitigation, restoration, roofing and contents contractors one place for leads, pipelines, scheduling, job photos, team notes and reports, with Google and Outlook calendar sync and a direct link to MyPro Market.',
+    status: 'upcoming',
+    badge: 'Coming Early 2027',
+    features: [
+      'Projects and custom pipelines for every type of job',
+      'Contacts, companies and properties linked to each project',
+      'Team calendar with Google and Outlook sync',
+      'Tasks, notes, photos and files on one project timeline',
+      'Reports, dashboards and multi-location roll-ups'
+    ],
+    benefits: [
+      'Keeps the office and the field working from the same information',
+      'Shows where every lead and job stands at a glance',
+      'Moves your data over from your old CRM or spreadsheets'
+    ]
+  },
+  {
     id: 'market',
     name: 'MyPro Market',
     tagline: 'The Property Damage Claims & Dispatch Network',
