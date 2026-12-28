@@ -19,6 +19,8 @@ const GREEN = '#98C44E';
 const ORANGE = '#E0A33C';
 const SURFACE = '#F7F9FC';
 const BORDER = 'rgba(26,34,51,0.08)';
+// Apple's permanent address for the listing (Apple ID 6802329990).
+const APP_STORE_URL = 'https://apps.apple.com/us/app/id6802329990';
 
 interface MyProReadyHubWebsiteProps {
   onBackToCorporate: () => void;
@@ -138,8 +140,11 @@ export default function MyProReadyHubWebsite({ onBackToCorporate, onRequestDemo 
               MyPro Ready Hub is a disaster-preparedness app for your home and household. See your local risk, work through guided checklists, follow storms on live radar, and keep your inventory, prescriptions and documents in one secure vault.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => onRequestDemo('readyhub')} className="inline-flex items-center gap-2 rounded-xl bg-[#98C44E] hover:bg-[#85B03F] px-6 py-3.5 text-base font-bold text-white transition-colors cursor-pointer">
-                Request a demo <ArrowRight className="h-5 w-5" />
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#98C44E] hover:bg-[#85B03F] px-6 py-3.5 text-base font-bold text-white transition-colors">
+                Download for iPhone <ArrowRight className="h-5 w-5" />
+              </a>
+              <button onClick={() => onRequestDemo('readyhub')} className="rounded-xl px-6 py-3.5 text-base font-bold text-white ring-1 ring-white/40 hover:bg-white/10 transition-colors cursor-pointer">
+                Request a demo
               </button>
               <button onClick={() => go('in-the-app')} className="rounded-xl px-6 py-3.5 text-base font-bold text-white ring-1 ring-white/40 hover:bg-white/10 transition-colors cursor-pointer">
                 See it in the app
@@ -236,6 +241,7 @@ export default function MyProReadyHubWebsite({ onBackToCorporate, onRequestDemo 
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-[13px] font-medium">
             <button onClick={onBackToCorporate} className="hover:text-white cursor-pointer">Products Home</button>
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Download for iPhone</a>
             <button onClick={() => setTermsOpen(true)} className="hover:text-white cursor-pointer">Terms &amp; Conditions</button>
             <a href="/readyhub/privacy/" className="hover:text-white">Privacy Policy</a>
             <a href="/readyhub/delete-account/" className="hover:text-white">Delete Your Account</a>
