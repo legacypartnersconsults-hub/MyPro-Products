@@ -60,7 +60,7 @@ const FEATURES = [
   { icon: CheckSquare, title: 'Guided Prep Checklists', body: 'Five disaster types covered: hurricane, wildfire, flood, earthquake and winter storm.', accent: BLUE },
   { icon: MapIcon, title: 'Live Weather Radar', body: 'Storm tracking, lightning, current conditions and nearby shelters.', accent: BLUE },
   { icon: Lock, title: 'Secure Home Vault', body: 'Inventory, prescriptions and documents in your private account.', accent: GREEN },
-  { icon: Bell, title: 'Push Alert System', body: 'Real-time emergency and hazard notifications for your area.', accent: ORANGE },
+  { icon: Bell, title: 'Push Alert System', body: 'Hazard Alerts for your location!', accent: ORANGE },
   { icon: Gauge, title: 'MyReadyScore', body: 'Your household’s preparedness score, with the next steps to raise it.', accent: GREEN },
   { icon: Compass, title: 'ReadyRanger Mason', body: 'Your personal preparedness advisor. Ask a question any time.', accent: BLUE },
 ];
@@ -152,6 +152,11 @@ export default function MyProReadyHubWebsite({ onBackToCorporate, onRequestDemo 
               <button onClick={() => go('in-the-app')} className="rounded-xl px-6 py-3.5 text-base font-bold text-white ring-1 ring-white/40 hover:bg-white/10 transition-colors cursor-pointer">
                 See it in the app
               </button>
+            </div>
+            {/* For visitors on a computer; a phone can't scan its own screen. */}
+            <div className="mt-6 hidden md:flex items-center gap-4">
+              <img src="/readyhub/app-store-qr.jpg" alt="QR code that opens MyPro Ready Hub on the App Store" width={132} height={132} className="rounded-xl bg-white" />
+              <p className="text-sm font-semibold text-white/85 max-w-[180px]">Scan with your iPhone camera to download</p>
             </div>
             <p className="mt-5 text-sm text-white/70">7-day free trial &middot; No charge until the trial ends &middot; Cancel anytime</p>
           </div>
