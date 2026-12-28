@@ -19,6 +19,11 @@ const GREEN = '#98C44E';
 const ORANGE = '#E0A33C';
 const SURFACE = '#F7F9FC';
 const BORDER = 'rgba(26,34,51,0.08)';
+// Apple's permanent address for the listing (Apple ID 6802329990).
+const APP_STORE_URL = 'https://apps.apple.com/us/app/id6802329990';
+// Apple's official badge and link, as issued by Apple's marketing tools. Don't redraw or recolor it.
+const APP_STORE_BADGE_URL = 'https://apps.apple.com/us/app/mypro-ready-hub/id6802329990?itscg=30200&itsct=apps_box_badge&mttnsubad=6802329990';
+const APP_STORE_BADGE_SRC = 'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000';
 
 interface MyProReadyHubWebsiteProps {
   onBackToCorporate: () => void;
@@ -55,7 +60,7 @@ const FEATURES = [
   { icon: CheckSquare, title: 'Guided Prep Checklists', body: 'Five disaster types covered: hurricane, wildfire, flood, earthquake and winter storm.', accent: BLUE },
   { icon: MapIcon, title: 'Live Weather Radar', body: 'Storm tracking, lightning, current conditions and nearby shelters.', accent: BLUE },
   { icon: Lock, title: 'Secure Home Vault', body: 'Inventory, prescriptions and documents in your private account.', accent: GREEN },
-  { icon: Bell, title: 'Push Alert System', body: 'Real-time emergency and hazard notifications for your area.', accent: ORANGE },
+  { icon: Bell, title: 'Push Alert System', body: 'Hazard Alerts for your location!', accent: ORANGE },
   { icon: Gauge, title: 'MyReadyScore', body: 'Your household’s preparedness score, with the next steps to raise it.', accent: GREEN },
   { icon: Compass, title: 'ReadyRanger Mason', body: 'Your personal preparedness advisor. Ask a question any time.', accent: BLUE },
 ];
@@ -137,13 +142,21 @@ export default function MyProReadyHubWebsite({ onBackToCorporate, onRequestDemo 
             <p className="mt-6 text-lg text-white/85 max-w-xl leading-relaxed">
               MyPro Ready Hub is a disaster-preparedness app for your home and household. See your local risk, work through guided checklists, follow storms on live radar, and keep your inventory, prescriptions and documents in one secure vault.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => onRequestDemo('readyhub')} className="inline-flex items-center gap-2 rounded-xl bg-[#98C44E] hover:bg-[#85B03F] px-6 py-3.5 text-base font-bold text-white transition-colors cursor-pointer">
-                Request a demo <ArrowRight className="h-5 w-5" />
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href={APP_STORE_BADGE_URL} target="_blank" rel="noopener noreferrer" className="inline-block">
+                <img src={APP_STORE_BADGE_SRC} alt="Download on the App Store" width={156} height={52} style={{ width: 156, height: 52, objectFit: 'contain' }} />
+              </a>
+              <button onClick={() => onRequestDemo('readyhub')} className="rounded-xl px-6 py-3.5 text-base font-bold text-white ring-1 ring-white/40 hover:bg-white/10 transition-colors cursor-pointer">
+                Request a demo
               </button>
               <button onClick={() => go('in-the-app')} className="rounded-xl px-6 py-3.5 text-base font-bold text-white ring-1 ring-white/40 hover:bg-white/10 transition-colors cursor-pointer">
                 See it in the app
               </button>
+            </div>
+            {/* For visitors on a computer; a phone can't scan its own screen. */}
+            <div className="mt-6 hidden md:flex items-center gap-4">
+              <img src="/readyhub/app-store-qr.jpg" alt="QR code that opens MyPro Ready Hub on the App Store" width={132} height={132} className="rounded-xl bg-white" />
+              <p className="text-sm font-semibold text-white/85 max-w-[180px]">Scan with your iPhone camera to download</p>
             </div>
             <p className="mt-5 text-sm text-white/70">7-day free trial &middot; No charge until the trial ends &middot; Cancel anytime</p>
           </div>
@@ -236,6 +249,7 @@ export default function MyProReadyHubWebsite({ onBackToCorporate, onRequestDemo 
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-[13px] font-medium">
             <button onClick={onBackToCorporate} className="hover:text-white cursor-pointer">Products Home</button>
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Download for iPhone</a>
             <button onClick={() => setTermsOpen(true)} className="hover:text-white cursor-pointer">Terms &amp; Conditions</button>
             <a href="/readyhub/privacy/" className="hover:text-white">Privacy Policy</a>
             <a href="/readyhub/delete-account/" className="hover:text-white">Delete Your Account</a>
