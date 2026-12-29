@@ -7,6 +7,7 @@ import MyProMarketLogo from './MyProMarketLogo';
 import MyProReadyHubLogo from './MyProReadyHubLogo';
 import MyProClaimsAssistLogo from './MyProClaimsAssistLogo';
 import MyProCRMLogo from './MyProCRMLogo';
+import { READY_HUB_APP_STORE_BADGE_URL, APP_STORE_BADGE_BLACK_SRC } from './readyHubAppStore';
 
 interface ProductSuiteProps {
   onRequestDemo: (productId: string) => void;
@@ -123,12 +124,25 @@ export default function ProductSuite({ onRequestDemo, onLaunchPortal, onLaunchRe
                         <ArrowUpRight className="h-4.5 w-4.5" />
                       </button>
                     ) : product.id === 'readyhub' ? (
-                      <button
-                        disabled
-                        className="w-full text-center py-3 bg-cyan-50 text-cyan-600/80 border border-cyan-100 font-bold rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed"
-                      >
-                        <span>In Testing</span>
-                      </button>
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        {/* Apple's official badge (see readyHubAppStore.ts) */}
+                        <a
+                          href={READY_HUB_APP_STORE_BADGE_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex justify-center sm:justify-start flex-shrink-0"
+                        >
+                          <img src={APP_STORE_BADGE_BLACK_SRC} alt="Download MyPro Ready Hub on the App Store" width={150} height={50} style={{ width: 150, height: 50, objectFit: 'contain' }} />
+                        </a>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); onLaunchReadyHub(); }}
+                          className="flex-1 text-center py-3 text-white font-bold rounded-xl transition-all flex items-center justify-center space-x-2 shadow-md cursor-pointer bg-cyan-700 hover:bg-cyan-800 shadow-cyan-700/10"
+                        >
+                          <span>Learn More</span>
+                          <ArrowRight className="h-4.5 w-4.5" />
+                        </button>
+                      </div>
                     ) : product.id === 'crm' ? (
                       <button
                         onClick={(e) => { e.stopPropagation(); onLaunchCRM(); }}
