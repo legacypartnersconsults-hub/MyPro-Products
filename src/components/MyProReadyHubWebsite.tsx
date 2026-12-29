@@ -5,6 +5,7 @@ import {
 import MyProReadyHubLogo from './MyProReadyHubLogo';
 import { MyProReadyHubPrivacySection } from './MyProReadyHubPrivacyPolicy';
 import { TermsOfServiceModal } from './LegalModals';
+import { READY_HUB_APP_STORE_URL, READY_HUB_APP_STORE_BADGE_URL, APP_STORE_BADGE_WHITE_SRC } from './readyHubAppStore';
 
 // Look and feel follow the app itself: a dark navy welcome screen that opens
 // into light, white-card screens with a blue primary, green and orange accents,
@@ -19,11 +20,10 @@ const GREEN = '#98C44E';
 const ORANGE = '#E0A33C';
 const SURFACE = '#F7F9FC';
 const BORDER = 'rgba(26,34,51,0.08)';
-// Apple's permanent address for the listing (Apple ID 6802329990).
-const APP_STORE_URL = 'https://apps.apple.com/us/app/id6802329990';
-// Apple's official badge and link, as issued by Apple's marketing tools. Don't redraw or recolor it.
-const APP_STORE_BADGE_URL = 'https://apps.apple.com/us/app/mypro-ready-hub/id6802329990?itscg=30200&itsct=apps_box_badge&mttnsubad=6802329990';
-const APP_STORE_BADGE_SRC = 'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000';
+// App Store link and Apple's official badge, shared with the home page card.
+const APP_STORE_URL = READY_HUB_APP_STORE_URL;
+const APP_STORE_BADGE_URL = READY_HUB_APP_STORE_BADGE_URL;
+const APP_STORE_BADGE_SRC = APP_STORE_BADGE_WHITE_SRC;
 
 interface MyProReadyHubWebsiteProps {
   onBackToCorporate: () => void;
