@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowLeft, ArrowRight, CalendarDays, CalendarCheck2, CheckCircle2, ClipboardList, Users, CheckSquare, Camera,
   BarChart3, Upload, SlidersHorizontal, Building2, Smartphone, Store, MessagesSquare, Sparkles, Lock, Loader2,
-  Rocket, RefreshCw, Target, Layers, Home, MapPin, Settings, Search, Bell,
+  Rocket, RefreshCw, Target, Layers, Home, MapPin, Settings, Search, Bell, ScanLine,
 } from 'lucide-react';
 import MyProCRMLogo, { MyProCRMMark } from './MyProCRMLogo';
 import { submitCrmSignup } from './crmSignup';
@@ -106,7 +106,7 @@ const PLANS = [
     name: 'Professional',
     who: 'For growing contractors with an office team',
     includes: 'Includes 10 users',
-    features: ['Everything in Starter', 'Custom fields and roles', 'Reports and dashboards', 'Push to MyPro Market'],
+    features: ['Everything in Starter', 'Custom fields and roles', 'Reports and dashboards', 'MyPro Scan', 'Push to MyPro Market'],
     featured: true,
   },
   {
@@ -397,6 +397,7 @@ export default function MyProCRMWebsite({ onBackToCorporate }: { onBackToCorpora
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
             <button onClick={() => go('features')} className={navLink}>Features</button>
             <button onClick={() => go('calendar-sync')} className={navLink}>Calendar Sync</button>
+            <button onClick={() => go('scan')} className={navLink}>MyPro Scan</button>
             <button onClick={() => go('plans')} className={navLink}>Plans</button>
             <button onClick={() => go('early-access')} className={navLink}>Early Access</button>
             <button onClick={onBackToCorporate} className={`inline-flex items-center gap-1 ${navLink}`}><ArrowLeft className="h-4 w-4" /> MyPro Products</button>
@@ -533,6 +534,67 @@ export default function MyProCRMWebsite({ onBackToCorporate }: { onBackToCorpora
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#98C44E]/15 px-2 py-0.5 text-xs font-semibold text-[#557D1B]">
                     <RefreshCw className="h-3 w-3" /> Synced
                   </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MyPro Scan (iPhone app: mobile/scan in the MyPro-CRM repo) */}
+      <section id="scan" className="scroll-mt-20 py-20 sm:py-24 bg-gradient-to-br from-[#12304F] to-[#265C9B] text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 md:grid-cols-2 items-center">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#C5E39A]">MyPro Scan · iPhone and iPad app</div>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Walk the room. <span className="text-[#98C44E]">Get the floor plan.</span>
+            </h2>
+            <p className="mt-4 text-lg text-white/80 leading-relaxed">
+              MyPro Scan uses the LiDAR sensor in your iPhone or iPad to measure a room as you walk it, then saves the floor plan straight to your project in MyPro CRM.
+            </p>
+            <ul className="mt-6 space-y-3 text-white/90">
+              {[
+                'Walls, doors, windows and ceiling height, measured in one pass',
+                'Floor area, wall area and perimeter worked out for you',
+                'Use the plan for drying maps, scopes and materials lists',
+                'No LiDAR? Draw rooms by hand in MyPro CRM instead',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#98C44E]" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-white/70">
+              Coming to the App Store. Included with the Professional and Multi-location plans. Scanning needs an iPhone 12 Pro or later Pro model, or an iPad Pro with LiDAR, on iOS 17 or later.{' '}
+              <a href="/scan/privacy/" className="font-semibold text-[#C5E39A] hover:underline">Privacy</a> ·{' '}
+              <a href="/scan/support/" className="font-semibold text-[#C5E39A] hover:underline">Support</a>
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-6 text-slate-900 shadow-xl">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2F73C2]/10 text-[#2F73C2]"><ScanLine className="h-5 w-5" /></span>
+              <div>
+                <div className="text-sm font-extrabold">Living room · Main floor</div>
+                <div className="text-xs text-slate-500">Example of a scanned room</div>
+              </div>
+            </div>
+            <svg viewBox="0 0 360 260" className="mt-5 w-full" role="img" aria-label="Example floor plan of an 18 by 12 foot room with a door and two windows">
+              <rect x="40" y="36" width="288" height="192" fill="#EAF2FB" stroke="#12304F" strokeWidth="6" />
+              <path d="M90 36h64M214 36h64" stroke="#8DB8E8" strokeWidth="6" />
+              <path d="M236 228h44" stroke="#fff" strokeWidth="8" />
+              <path d="M236 228v-44a44 44 0 0 1 44 44" fill="none" stroke="#468CDC" strokeWidth="2" />
+              <g fill="#334155" fontSize="13" fontWeight="600" textAnchor="middle">
+                <text x="184" y="22">18′ 0″</text>
+                <text x="22" y="136" transform="rotate(-90 22 136)">12′ 0″</text>
+                <text x="184" y="138" fontSize="18" fontWeight="800" fill="#12304F">216 SF</text>
+              </g>
+            </svg>
+            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+              {[['Floor', '216 SF'], ['Perimeter', '60′ 0″'], ['Ceiling', '8′ 0″']].map(([k, v]) => (
+                <div key={k} className="rounded-xl bg-slate-50 px-2 py-3 ring-1 ring-slate-200">
+                  <div className="text-xs text-slate-500">{k}</div>
+                  <div className="text-sm font-extrabold">{v}</div>
                 </div>
               ))}
             </div>
