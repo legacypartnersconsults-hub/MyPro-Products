@@ -545,12 +545,12 @@ export default function MyProCRMWebsite({ onBackToCorporate }: { onBackToCorpora
       <section id="scan" className="scroll-mt-20 py-20 sm:py-24 bg-gradient-to-br from-[#12304F] to-[#265C9B] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 md:grid-cols-2 items-center">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#C5E39A]">MyPro Scan · iPhone and iPad app</div>
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#C5E39A]">MyPro Scan · iPhone app</div>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">
               Walk the room. <span className="text-[#98C44E]">Get the floor plan.</span>
             </h2>
             <p className="mt-4 text-lg text-white/80 leading-relaxed">
-              MyPro Scan uses the LiDAR sensor in your iPhone or iPad to measure a room as you walk it, then saves the floor plan straight to your project in MyPro CRM.
+              MyPro Scan uses the LiDAR sensor in your iPhone to measure a room as you walk it, then saves the floor plan straight to your project in MyPro CRM.
             </p>
             <ul className="mt-6 space-y-3 text-white/90">
               {[
@@ -566,7 +566,7 @@ export default function MyProCRMWebsite({ onBackToCorporate }: { onBackToCorpora
               ))}
             </ul>
             <p className="mt-6 text-sm text-white/70">
-              Coming to the App Store. Included with the Professional and Multi-location plans. Scanning needs an iPhone 12 Pro or later Pro model, or an iPad Pro with LiDAR, on iOS 17 or later.{' '}
+              Coming to the App Store. Included with the Professional and Multi-location plans. Scanning needs an iPhone 12 Pro or later Pro model on iOS 17 or later.{' '}
               <a href="/scan/privacy/" className="font-semibold text-[#C5E39A] hover:underline">Privacy</a> ·{' '}
               <a href="/scan/support/" className="font-semibold text-[#C5E39A] hover:underline">Support</a>
             </p>
